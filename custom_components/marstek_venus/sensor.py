@@ -44,6 +44,18 @@ def _energy_kwh(value: Any, divisor: float) -> float | None:
     return None if number is None else number / divisor
 
 
+def _soc(data: dict[str, Any]) -> float | None:
+    """SOC aus Bat.GetStatus, Fallback auf ES.GetStatus.bat_soc."""
+    value = _num(data["bat"].get("soc"))
+    return value if value is not None else _num(data["es"].get("bat_soc"))
+
+
+def _bat_capacity(data: dict[str, Any]) -> float | None:
+    """Restkapazität aus Bat.GetStatus, Fallback auf ES.GetStatus.bat_cap."""
+    value = _num(data["bat"].get("bat_capacity"))
+    return value if value is not None else _num(data["es"].get("bat_cap"))
+
+
 @dataclass(frozen=True, kw_only=True)
 class MarstekSensorEntityDescription(SensorEntityDescription):
     """Beschreibt einen Marstek-Sensor."""
@@ -58,7 +70,7 @@ SENSORS: tuple[MarstekSensorEntityDescription, ...] = (
         device_class=SensorDeviceClass.BATTERY,
         native_unit_of_measurement=PERCENTAGE,
         state_class=SensorStateClass.MEASUREMENT,
-        value_fn=lambda d: _num(d["bat"].get("soc")),
+        value_fn=_soc,
     ),
     MarstekSensorEntityDescription(
         key="bat_power",
@@ -105,7 +117,7 @@ SENSORS: tuple[MarstekSensorEntityDescription, ...] = (
         translation_key="bat_capacity",
         device_class=SensorDeviceClass.ENERGY,
         native_unit_of_measurement=UnitOfEnergy.WATT_HOUR,
-        value_fn=lambda d: _num(d["bat"].get("bat_capacity")),
+        value_fn=_bat_capacity,
     ),
     MarstekSensorEntityDescription(
         key="rated_capacity",
