@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "vibe/**"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyYAML
+        run: pip install pyyaml
+      - name: Compile all Python files
+        run: python -m compileall -q custom_components tests
+      - name: Validate JSON and YAML files
+        run: |
+          python - <<'EOF'
+          import json, glob, yaml
+          for f in ["hacs.json"] + glob.glob("custom_components/marstek_venus/**/*.json", recursive=True):
+              json.load(open(f))
+              print("JSON OK:", f)
+          yaml.safe_load(open("custom_components/marstek_venus/services.yaml"))
+          print("YAML OK: services.yaml")
+          EOF
+      - name: Run API client tests (loopback UDP)
+        run: python tests/test_api.py
