@@ -111,6 +111,30 @@ automation:
           device_id: <device_id_der_batterie>
 ```
 
+## Fehlerbehebung
+
+**„Zeitüberschreitung bei …“ / Einrichtungsfehler wird erneut versucht:**
+
+1. Local API in der **Marstek-App aktivieren** und UDP-Port prüfen (Standard 30000) —
+   in den Optionen der Integration ggf. das Zeitlimit erhöhen (z. B. 10 s).
+2. Home Assistant und Gerät müssen im **gleichen Netzwerk** sein; die Firewall des
+   HA-Hosts muss **UDP-Antworten vom Gerät** erlaubassen (bei Docker: Port 30000
+   nicht von einem anderen Dienst belegen, sonst bindet die Integration einen
+   ephemeralen Port).
+3. Feste IP für das Gerät einstellen (Doku §2.2.2) und in der Integration eintragen.
+4. Einzelne Abfragen (`Bat`/`EM`/…) können je nach Modell/Firmware nicht unterstützt
+   sein (Doku Kap. 4) — die Integration versucht dann maximal 3× pro Abfrage und
+   meldet nur einen Fehler, wenn **gar keine** Komponente antwortet. Betroffene
+   Sensoren bleiben „unbekannt“, SOC/CT haben Fallbacks über `ES.GetStatus`/`ES.GetMode`.
+
+Debug-Logging aktivieren:
+
+```yaml
+logger:
+  logs:
+    custom_components.marstek_venus: debug
+```
+
 ## Entwicklung
 
 Der UDP-Client (`custom_components/marstek_venus/api.py`) ist bewusst ohne

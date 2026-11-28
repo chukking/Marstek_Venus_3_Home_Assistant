@@ -101,6 +101,7 @@ class MarstekApiClient:
 
     def _handle_datagram(self, data: bytes, addr: tuple[str, int]) -> None:
         if addr[0] != self.host:
+            _LOGGER.debug("Antwort von unerwarteter Adresse %s verworfen", addr[0])
             return
         try:
             message = json.loads(data.decode("utf-8"))
@@ -111,6 +112,7 @@ class MarstekApiClient:
             return
         future = self._pending.pop(message.get("id"), None)
         if future is None or future.done():
+            _LOGGER.debug("Antwort mit unbekannter id %r verworfen", message.get("id"))
             return
         if "error" in message:
             error = message["error"] or {}

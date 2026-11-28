@@ -27,6 +27,14 @@ class MarstekBinarySensorEntityDescription(BinarySensorEntityDescription):
     is_on_fn: Callable[[dict[str, Any]], bool | None]
 
 
+def _ct_connected(data: dict[str, Any]) -> bool | None:
+    """CT-Status aus EM.GetStatus, Fallback auf ES.GetMode.ct_state."""
+    value = data["em"].get("ct_state")
+    if value is None:
+        value = data["es_mode"].get("ct_state")
+    return None if value is None else value == 1
+
+
 SENSORS: tuple[MarstekBinarySensorEntityDescription, ...] = (
     MarstekBinarySensorEntityDescription(
         key="charging",
@@ -50,10 +58,7 @@ SENSORS: tuple[MarstekBinarySensorEntityDescription, ...] = (
         key="ct_connected",
         translation_key="ct_connected",
         device_class=BinarySensorDeviceClass.CONNECTIVITY,
-        is_on_fn=lambda d: (
-            None if d["em"].get("ct_state") is None
-            else d["em"].get("ct_state") == 1
-        ),
+        is_on_fn=_ct_connected,
     ),
 )
 
