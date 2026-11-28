@@ -1,0 +1,130 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Marstek Venus",
+        "description": "Verbinde ein Marstek-Gerät (Venus-Serie) über die lokale UDP-API.",
+        "menu_options": {
+          "discover": "Geräte im Netzwerk suchen (UDP-Broadcast)",
+          "manual": "IP-Adresse manuell eingeben"
+        }
+      },
+      "discover": {
+        "title": "Marstek-Geräte gefunden",
+        "description": "Wähle dein Marstek-Gerät aus.",
+        "data": {
+          "device": "Gerät"
+        }
+      },
+      "manual": {
+        "title": "Manuelle Konfiguration",
+        "description": "Gib die IP-Adresse und den UDP-Port des Geräts ein (Standard-Port 30000). Die Local API muss in der Marstek-App aktiviert sein.",
+        "data": {
+          "host": "Host / IP-Adresse",
+          "port": "UDP-Port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zum Gerät fehlgeschlagen. Prüfe IP, Port und ob die Local API in der Marstek-App aktiviert ist."
+    },
+    "abort": {
+      "no_devices_found": "Keine Marstek-Geräte im Netzwerk gefunden. Stelle sicher, dass die Local API aktiviert ist, und versuche es erneut oder nutze die manuelle Konfiguration.",
+      "already_configured": "Dieses Gerät ist bereits konfiguriert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen",
+        "data": {
+          "scan_interval": "Aktualisierungsintervall (Sekunden)",
+          "timeout": "Zeitlimit für Antworten (Sekunden)"
+        }
+      }
+    }
+  },
+  "services": {
+    "set_passive_mode": {
+      "name": "Passivmodus setzen",
+      "description": "Setzt das Gerät in den Passive-Modus mit fester Leistung (ES.SetMode).",
+      "fields": {
+        "power": {
+          "name": "Leistung",
+          "description": "Soll-Leistung in W. Positiv = Entladen (Einspeisen), negativ = Laden."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Countdown in Sekunden, nach dem die Leistung auf 0 zurückfällt."
+        }
+      }
+    },
+    "set_manual_schedule": {
+      "name": "Manuellen Zeitplan setzen",
+      "description": "Setzt einen manuellen Lade-/Entlade-Zeitraum (ES.SetMode, Modus Manual).",
+      "fields": {
+        "time_num": {
+          "name": "Zeitraum-Nummer",
+          "description": "0–9 (Venus E mini: 0–5)."
+        },
+        "start_time": {
+          "name": "Startzeit",
+          "description": "Format hh:mm, z. B. 08:30."
+        },
+        "end_time": {
+          "name": "Endzeit",
+          "description": "Format hh:mm, z. B. 20:30."
+        },
+        "week_set": {
+          "name": "Wochentage",
+          "description": "Bitmaske: 1 = Montag … 127 = jeder Tag."
+        },
+        "power": {
+          "name": "Leistung",
+          "description": "Soll-Leistung in W."
+        },
+        "enable": {
+          "name": "Aktiviert",
+          "description": "Zeitraum aktivieren oder deaktivieren."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "soc": { "name": "Ladezustand" },
+      "bat_power": { "name": "Batterieleistung" },
+      "pv_power": { "name": "PV-Leistung" },
+      "ongrid_power": { "name": "Netzleistung" },
+      "offgrid_power": { "name": "Off-Grid-Leistung" },
+      "bat_temp": { "name": "Batterietemperatur" },
+      "bat_capacity": { "name": "Batterie-Restkapazität" },
+      "rated_capacity": { "name": "Nennkapazität" },
+      "total_pv_energy": { "name": "PV-Gesamtenergie" },
+      "total_grid_output_energy": { "name": "Gesamte Netzeinspeisung" },
+      "total_grid_input_energy": { "name": "Gesamter Netzbezug" },
+      "total_load_energy": { "name": "Gesamtverbrauch" },
+      "em_total_power": { "name": "Zähler Gesamtleistung" },
+      "em_a_power": { "name": "Zähler Phase A" },
+      "em_b_power": { "name": "Zähler Phase B" },
+      "em_c_power": { "name": "Zähler Phase C" },
+      "em_input_energy": { "name": "Zähler Bezugsenergie" },
+      "em_output_energy": { "name": "Zähler Einspeiseenergie" },
+      "wifi_rssi": { "name": "WLAN-Signalstärke" },
+      "mode": { "name": "Betriebsmodus" }
+    },
+    "binary_sensor": {
+      "charging": { "name": "Lädt" },
+      "discharging": { "name": "Entlädt" },
+      "ct_connected": { "name": "CT verbunden" }
+    },
+    "select": {
+      "operating_mode": { "name": "Betriebsmodus" }
+    },
+    "number": {
+      "passive_power": { "name": "Passiv-Sollleistung" },
+      "passive_duration": { "name": "Passiv-Dauer" },
+      "dod": { "name": "Entladetiefe (DOD)" }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Marstek Venus",
+        "description": "Connect a Marstek device (Venus series) over the local UDP API.",
+        "menu_options": {
+          "discover": "Search for devices in the network (UDP broadcast)",
+          "manual": "Enter IP address manually"
+        }
+      },
+      "discover": {
+        "title": "Marstek devices found",
+        "description": "Select your Marstek device.",
+        "data": {
+          "device": "Device"
+        }
+      },
+      "manual": {
+        "title": "Manual configuration",
+        "description": "Enter the IP address and UDP port of the device (default port 30000). The Local API must be enabled in the Marstek app.",
+        "data": {
+          "host": "Host / IP address",
+          "port": "UDP port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the device. Check IP, port and whether the Local API is enabled in the Marstek app."
+    },
+    "abort": {
+      "no_devices_found": "No Marstek devices found in the network. Make sure the Local API is enabled, then try again or use manual configuration.",
+      "already_configured": "This device is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "scan_interval": "Polling interval (seconds)",
+          "timeout": "Response timeout (seconds)"
+        }
+      }
+    }
+  },
+  "services": {
+    "set_passive_mode": {
+      "name": "Set passive mode",
+      "description": "Switches the device to Passive mode with a fixed power setpoint (ES.SetMode).",
+      "fields": {
+        "power": {
+          "name": "Power",
+          "description": "Setpoint in W. Positive = discharge (feed-in), negative = charge."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "Countdown in seconds after which the power falls back to 0."
+        }
+      }
+    },
+    "set_manual_schedule": {
+      "name": "Set manual schedule",
+      "description": "Sets one manual charge/discharge time slot (ES.SetMode, Manual mode).",
+      "fields": {
+        "time_num": {
+          "name": "Slot number",
+          "description": "0-9 (Venus E mini: 0-5)."
+        },
+        "start_time": {
+          "name": "Start time",
+          "description": "Format hh:mm, e.g. 08:30."
+        },
+        "end_time": {
+          "name": "End time",
+          "description": "Format hh:mm, e.g. 20:30."
+        },
+        "week_set": {
+          "name": "Weekdays",
+          "description": "Bitmask: 1 = Monday ... 127 = every day."
+        },
+        "power": {
+          "name": "Power",
+          "description": "Setpoint in W."
+        },
+        "enable": {
+          "name": "Enabled",
+          "description": "Enable or disable the time slot."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "soc": { "name": "Battery level" },
+      "bat_power": { "name": "Battery power" },
+      "pv_power": { "name": "PV power" },
+      "ongrid_power": { "name": "Grid power" },
+      "offgrid_power": { "name": "Off-grid power" },
+      "bat_temp": { "name": "Battery temperature" },
+      "bat_capacity": { "name": "Battery remaining capacity" },
+      "rated_capacity": { "name": "Rated capacity" },
+      "total_pv_energy": { "name": "Total PV energy" },
+      "total_grid_output_energy": { "name": "Total grid output energy" },
+      "total_grid_input_energy": { "name": "Total grid input energy" },
+      "total_load_energy": { "name": "Total load energy" },
+      "em_total_power": { "name": "Meter total power" },
+      "em_a_power": { "name": "Meter phase A power" },
+      "em_b_power": { "name": "Meter phase B power" },
+      "em_c_power": { "name": "Meter phase C power" },
+      "em_input_energy": { "name": "Meter input energy" },
+      "em_output_energy": { "name": "Meter output energy" },
+      "wifi_rssi": { "name": "Wi-Fi signal strength" },
+      "mode": { "name": "Operating mode" }
+    },
+    "binary_sensor": {
+      "charging": { "name": "Charging" },
+      "discharging": { "name": "Discharging" },
+      "ct_connected": { "name": "CT connected" }
+    },
+    "select": {
+      "operating_mode": { "name": "Operating mode" }
+    },
+    "number": {
+      "passive_power": { "name": "Passive power setpoint" },
+      "passive_duration": { "name": "Passive duration" },
+      "dod": { "name": "Depth of discharge (DOD)" }
+    }
+  }
+}
