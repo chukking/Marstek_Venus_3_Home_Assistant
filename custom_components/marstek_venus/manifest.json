@@ -1,0 +1,11 @@
+{
+  "domain": "marstek_venus",
+  "name": "Marstek Venus",
+  "codeowners": ["@chukking"],
+  "config_flow": true,
+  "documentation": "https://github.com/chukking/Marstek_Venus_3_Home_Assistant",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/chukking/Marstek_Venus_3_Home_Assistant/issues",
+  "version": "1.0.0"
+}
